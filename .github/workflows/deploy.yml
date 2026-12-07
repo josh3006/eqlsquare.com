@@ -28,8 +28,8 @@ jobs:
       APP_PORT: ${{ vars.APP_PORT || '8083' }}
       PROXY_NETWORK: ${{ vars.PROXY_NETWORK || 'proxy' }}
       COMPOSE_PROJECT_NAME: ${{ vars.COMPOSE_PROJECT_NAME || 'eqlsquare-landing' }}
-      NGINX_DEPLOY_PATH: ${{ vars.NGINX_DEPLOY_PATH || '/opt/eqlsquare/payslip/nginx' }}
-      NGINX_CONTAINER_NAME: ${{ vars.NGINX_CONTAINER_NAME || 'payroll-nginx' }}
+      NGINX_DEPLOY_PATH: ${{ vars.NGINX_DEPLOY_PATH || '/opt/eqlsquare/gateway/nginx' }}
+      NGINX_CONTAINER_NAME: ${{ vars.NGINX_CONTAINER_NAME || 'nginx' }}
 
     steps:
       - name: Check deployment settings

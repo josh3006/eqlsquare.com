@@ -17,6 +17,5 @@ http://127.0.0.1:8083/
 
 ## Services
 
-- Payslip: `https://payroll.eqlsquare.com/`
 - PDF Splitter: `https://pdfsplitter.eqlsquare.com/`
 - YouTube Downloader: `https://ytdownloader.eqlsquare.com/`
