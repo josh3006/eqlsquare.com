@@ -78,7 +78,8 @@ window.Monetize = (() => {
     if (storeMode === 'off') return 'off';
     await storeReady;
     const product = products[PRODUCT_IDS[key]];
-    if (!product) return 'error';
+    // Test builds before the products exist in Play Console: simulate. Release builds: error.
+    if (!product) return C.testMode ? 'ok' : 'error';
     try {
       await Purchases.purchaseStoreProduct({ product });
       return 'ok';
