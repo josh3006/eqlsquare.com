@@ -7,7 +7,7 @@
    instead of free coins. */
 window.TRICKLE_CONFIG = {
   // RevenueCat > Project > API keys > "Google Play" public SDK key (starts with goog_).
-  revenueCatAndroidKey: '',
+  revenueCatAndroidKey: 'goog_KsVDyGJmJUjqJUzbPbqaldyXyZA',
 
   // Unity LevelPlay > Apps > Trickle (Android): App Key and the two ad unit IDs.
   levelPlayAppKey: '',
