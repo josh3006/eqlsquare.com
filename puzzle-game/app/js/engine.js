@@ -13,6 +13,7 @@
   const DAILY_BONUS = 10;
   const AD_REWARD = 20;
   const INTERSTITIAL_EVERY = 5;
+  const M = window.Monetize;
 
   const $ = s => document.querySelector(s);
   const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -20,7 +21,7 @@
 
   /* ---------------- Save data ---------------- */
   const SAVE_KEY = 'trickmind.save.v1';
-  const defaults = () => ({ coins: ECON.startCoins, solved: {}, hints: {}, lastDaily: '', streak: 0, noAds: false, starter: false, muted: false, sinceAd: 0 });
+  const defaults = () => ({ coins: ECON.startCoins, solved: {}, hints: {}, lastDaily: '', streak: 0, noAds: false, starter: false, muted: false, sinceAd: 0, consent: null });
   const save = (() => {
     try { const s = JSON.parse(localStorage.getItem(SAVE_KEY)); if (s) return Object.assign(defaults(), s); } catch (e) { /* ignore */ }
     return defaults();
@@ -545,21 +546,49 @@
           ${k.ribbon ? `<span class="ribbon">${k.ribbon}</span>` : ''}
           <div>${k.coins ? `<span class="amt"><span class="coin"></span>${k.coins.toLocaleString()}</span>` : `<span class="amt">${k.label}</span>`}
           ${k.desc ? `<span class="desc">${k.desc}</span>` : ''}</div>
-          <span class="price">${owned(k) ? 'Owned' : k.price}</span></button>`).join('')}
+          <span class="price">${owned(k) ? 'Owned' : esc(M.price(k.key) || k.price)}</span></button>`).join('')}
         <button class="pack wide" id="shopAd"><div><span class="amt"><span class="coin"></span>${AD_REWARD} free</span><span class="desc">Watch a short ad</span></div><span class="price" style="background:var(--ink)">Watch</span></button>
       </div>
-      <p class="test-note">Test version: purchases are simulated and nothing is charged. Google Play billing is connected before release.</p>
+      ${M.storeMode === 'test' ? '<p class="test-note">Test version: purchases are simulated and nothing is charged.</p>' : ''}
+      ${M.storeMode === 'real' ? '<button class="link-btn" id="restoreBtn">Restore purchases</button>' : ''}
     </div>`);
-    $('#overlay').querySelectorAll('.pack[data-i]').forEach(b => b.addEventListener('click', () => {
+    let busy = false;
+    $('#overlay').querySelectorAll('.pack[data-i]').forEach(b => b.addEventListener('click', async () => {
       const k = packs[+b.dataset.i];
-      if (k.noAds) save.noAds = true;
-      if (k.once) save.starter = true;
-      persist();
-      if (k.coins) addCoins(k.coins);
-      closeOverlay();
-      toast(k.coins ? `+${k.coins} coins added (test purchase)` : 'Forced ads removed (test purchase)');
+      if (busy || owned(k)) return;
+      busy = true; b.classList.add('busy');
+      const r = await M.buy(k.key);
+      busy = false; b.classList.remove('busy');
+      if (r === 'ok') {
+        if (k.noAds) save.noAds = true;
+        if (k.once) save.starter = true;
+        persist();
+        if (k.coins) addCoins(k.coins);
+        closeOverlay();
+        const tag = M.storeMode === 'test' ? ' (test purchase)' : '';
+        toast(k.coins ? `+${k.coins} coins added${tag}` : `Forced ads removed${tag}`);
+      } else if (r === 'pending') toast('Payment pending. Your coins arrive when it completes.');
+      else if (r === 'off') toast('The shop is not available yet.');
+      else if (r === 'error') toast('Purchase did not go through. Please try again.');
     }));
     $('#shopAd').addEventListener('click', rewardedAd);
+    const rb = $('#restoreBtn');
+    if (rb) rb.addEventListener('click', async () => {
+      const o = await M.restore();
+      if (!o) { toast('Could not reach Google Play. Try again later.'); return; }
+      applyOwned(o);
+      toast(o.noAds ? 'Purchases restored: forced ads are off.' : 'Nothing to restore on this account.');
+      openShop();
+    });
+  }
+
+  // Non-consumables the store says this player owns (reinstall, new phone, refunds are not revoked).
+  function applyOwned(o) {
+    if (!o) return;
+    let changed = false;
+    if (o.noAds && !save.noAds) { save.noAds = true; changed = true; }
+    if (o.starter && !save.starter) { save.starter = true; changed = true; }
+    if (changed) persist();
   }
 
   function adScreen(label, seconds, done, skippable) {
@@ -577,8 +606,44 @@
       if (n <= 0) { clearInterval(adTimer); closeOverlay(); done(); }
     }, 1000);
   }
-  function rewardedAd() { adScreen('Ad playing', 3, () => { addCoins(AD_REWARD); toast(`+${AD_REWARD} coins for watching`); }); }
-  function interstitial(next) { adScreen('Ad break', 3, next, true); }
+  let adBusy = false;
+  async function rewardedAd() {
+    const reward = () => { addCoins(AD_REWARD); toast(`+${AD_REWARD} coins for watching`); };
+    if (M.adsMode === 'test') { adScreen('Ad playing', 3, reward); return; }
+    if (M.adsMode === 'off' || adBusy) { toast('No video available right now. Try again soon.'); return; }
+    adBusy = true;
+    const ok = await M.rewarded();
+    adBusy = false;
+    if (ok) { closeOverlay(); reward(); } else toast('No video available right now. Try again soon.');
+  }
+  async function interstitial(next) {
+    if (M.adsMode === 'test') { adScreen('Ad break', 3, next, true); return; }
+    if (M.adsMode === 'real') await M.interstitial();
+    next();
+  }
+
+  /* ---------------- Privacy and ad consent ---------------- */
+  function askConsent(after) {
+    overlay(`<div class="center-card consent" role="dialog" aria-label="Ads and your privacy">
+      <h2>Ads keep Trickle free</h2>
+      <p>We show a few ads between levels and when you choose to watch one for coins.
+      Can our ad partners use info from your device to show ads that suit you better?
+      You can change this any time from the home screen.</p>
+      <button class="big-btn" id="consentYes">Yes, personalize my ads</button>
+      <button class="soft-btn" id="consentNo">No, show general ads</button>
+      <button class="link-btn" id="consentPolicy">Read the privacy policy</button>
+    </div>`, 'center', true);
+    const pick = v => { save.consent = v; persist(); closeOverlay(); M.initAds(v); if (after) after(); };
+    $('#consentYes').addEventListener('click', () => pick(true));
+    $('#consentNo').addEventListener('click', () => pick(false));
+    $('#consentPolicy').addEventListener('click', () => M.openUrl(M.privacyUrl));
+  }
+  function startMoney() {
+    M.initStore(applyOwned);
+    if (M.adsMode !== 'real') return;
+    if (save.consent === null || save.consent === undefined) askConsent();
+    else M.initAds(save.consent);
+  }
 
   /* ---------------- Daily bonus ---------------- */
   function dailyBonus() {
@@ -612,12 +677,17 @@
     if (save.muted && cur && cur.onMute && !cur.solved) cur.onMute();
   });
   document.querySelectorAll('[data-coins]').forEach(b => b.addEventListener('click', openShop));
+  $('#privacyBtn').addEventListener('click', () => M.openUrl(M.privacyUrl));
+  const adChoices = $('#adChoicesBtn');
+  if (M.adsMode === 'real') adChoices.addEventListener('click', () => askConsent());
+  else adChoices.hidden = true;
 
   renderMute();
   renderCoins();
   dailyBonus();
   route();
   window.addEventListener('hashchange', route);
+  startMoney();
 
   // Test hook for automated checks; harmless in production.
   window.__trickmind = { save, go, get cur() { return cur; } };

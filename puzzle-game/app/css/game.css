@@ -199,6 +199,14 @@ button:focus-visible, input:focus-visible { outline: 3px solid var(--brand); out
 .pack .desc { font-size: 13px; color: var(--muted); display: block; }
 .pack.owned { opacity: .5; pointer-events: none; }
 .test-note { font-size: 12px; color: #7a8199; text-align: center; margin: 12px 0 0; }
+.link-btn { background: none; border: 0; color: var(--muted); font: 700 13px var(--f-body); text-decoration: underline; padding: 8px 10px; cursor: pointer; display: block; margin: 6px auto 0; }
+.home-links { display: flex; justify-content: center; gap: 4px; margin: 10px 0 0; }
+.home-links .link-btn { margin: 0; }
+.link-btn[hidden] { display: none; }
+.pack.busy { opacity: .6; pointer-events: none; }
+.center-card.consent h2 { color: var(--ink); font-size: 26px; }
+.center-card.consent p { font-size: 15px; color: var(--muted); margin: 10px 0 16px; text-align: left; }
+.center-card.consent .soft-btn { width: 100%; margin-top: 10px; }
 
 .center-card { width: min(88vw, 420px); background: var(--panel); border-radius: 26px; padding: 24px 20px; text-align: center; animation: pop .3s ease; }
 @keyframes pop { from { transform: scale(.85); opacity: 0; } }

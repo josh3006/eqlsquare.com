@@ -37,7 +37,7 @@ jobs:
       - name: Set up Node
         uses: actions/setup-node@v4
         with:
-          node-version: 20
+          node-version: 22
           cache: npm
           cache-dependency-path: puzzle-game/package-lock.json
 
@@ -100,6 +100,13 @@ jobs:
         env:
           ANDROID_KEYSTORE_BASE64: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
         run: echo "$ANDROID_KEYSTORE_BASE64" | base64 --decode > "$RUNNER_TEMP/release.keystore"
+
+      - name: Turn off test purchases and test ads for release
+        if: env.HAS_KEYSTORE == 'true'
+        run: |
+          sed -i 's/testMode: true/testMode: false/' app/js/config.js
+          grep -q 'testMode: false' app/js/config.js
+          npx cap copy android
 
       - name: Build signed release APK and AAB
         if: env.HAS_KEYSTORE == 'true'

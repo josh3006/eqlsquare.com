@@ -59,3 +59,12 @@ Keep the keystore and passwords safe and never commit them. Losing them means yo
 - **App icon and splash screen:** currently the Capacitor defaults.
 - **Device features:** shake and turning the phone upside down use real sensors; microphone and
   volume-button levels use the on-screen fallback for now.
+
+## Money (purchases and ads)
+
+- `app/js/monetize.js`: Google Play purchases through RevenueCat, and ads through Unity LevelPlay
+  (`android/app/src/main/java/.../LevelPlayPlugin.java`). In the browser, or when a key is missing,
+  it runs in test mode with simulated purchases and ads.
+- `app/js/config.js`: the public keys and ad unit IDs. The signed release build in CI turns `testMode` off.
+- `app/privacy.html`: privacy policy, served at eqlsquare.com/trickle/privacy.html.
+- `store/LISTING.md`: Play listing text, product IDs, RevenueCat/LevelPlay setup, Data safety answers and the release checklist.

@@ -1,0 +1,3 @@
+# app-ads.txt for eqlsquare.com (Trickle on Google Play)
+# Served at https://eqlsquare.com/app-ads.txt. Ad networks use it to confirm who may sell ads in the app.
+# Paste the lines from Unity LevelPlay dashboard > Settings > app-ads.txt below this comment.
