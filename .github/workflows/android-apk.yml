@@ -70,13 +70,13 @@ jobs:
       - name: Name the APK
         run: |
           mkdir -p dist
-          cp android/app/build/outputs/apk/debug/app-debug.apk "dist/trick-mind-$VERSION_NAME-debug.apk"
+          cp android/app/build/outputs/apk/debug/app-debug.apk "dist/trickle-$VERSION_NAME-debug.apk"
           ls -la dist
 
       - name: Upload debug APK
         uses: actions/upload-artifact@v4
         with:
-          name: trick-mind-debug-${{ env.VERSION_NAME }}
+          name: trickle-debug-${{ env.VERSION_NAME }}
           path: puzzle-game/dist/*.apk
           if-no-files-found: error
 
@@ -88,9 +88,9 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           gh release delete apk-latest --yes --cleanup-tag --repo "$GITHUB_REPOSITORY" || true
-          gh release create apk-latest "dist/trick-mind-$VERSION_NAME-debug.apk" \
+          gh release create apk-latest "dist/trickle-$VERSION_NAME-debug.apk" \
             --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" --prerelease \
-            --title "Trick Mind test build $VERSION_NAME" \
+            --title "Trickle test build $VERSION_NAME" \
             --notes "Latest test APK from branch \`$GITHUB_REF_NAME\` (commit ${GITHUB_SHA::7}). Download the .apk on your Android phone and open it to install. Test build: purchases and ads are simulated."
 
       # Signed release build (APK + AAB for Google Play). Runs only when the
@@ -120,7 +120,7 @@ jobs:
         if: env.HAS_KEYSTORE == 'true'
         uses: actions/upload-artifact@v4
         with:
-          name: trick-mind-release-${{ env.VERSION_NAME }}
+          name: trickle-release-${{ env.VERSION_NAME }}
           path: |
             puzzle-game/android/app/build/outputs/apk/release/*.apk
             puzzle-game/android/app/build/outputs/bundle/release/*.aab

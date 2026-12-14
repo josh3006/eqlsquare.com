@@ -1,8 +1,8 @@
 {
-  "name": "trick-mind",
+  "name": "trickle",
   "version": "0.1.0",
   "private": true,
-  "description": "Trick Mind puzzle game (web + Android via Capacitor)",
+  "description": "Trickle puzzle game (web + Android via Capacitor)",
   "scripts": {
     "levels": "python3 tools/build_levels_md.py",
     "serve": "python3 -m http.server 8080 -d app",

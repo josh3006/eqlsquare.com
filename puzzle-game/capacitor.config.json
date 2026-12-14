@@ -1,6 +1,6 @@
 {
   "appId": "com.eqlsquare.trickmind",
-  "appName": "Trick Mind",
+  "appName": "Trickle",
   "webDir": "app",
   "android": {
     "backgroundColor": "#bfe3ff"

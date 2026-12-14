@@ -1,4 +1,4 @@
-/* Trick Mind game engine: screens, economy, and the level runtime that the
+/* Trickle game engine: screens, economy, and the level runtime that the
    level files (levels-w1..w4.js) program through the `g` API. */
 (() => {
   'use strict';

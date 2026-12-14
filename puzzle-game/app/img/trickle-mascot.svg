@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+  <defs>
+    <linearGradient id="drop" x1="0.3" y1="0" x2="0.7" y2="1">
+      <stop offset="0" stop-color="#ffe470"/>
+      <stop offset="1" stop-color="#ffab1a"/>
+    </linearGradient>
+  </defs>
+  <!-- drop body -->
+  <path d="M50 6 C50 6 19 40 19 61 A31 31 0 0 0 81 61 C81 40 50 6 50 6 Z" fill="url(#drop)" stroke="#1b2340" stroke-width="3.4" stroke-linejoin="round"/>
+  <!-- shine -->
+  <path d="M31 55 Q32 42 42 30" stroke="#fff" stroke-width="5" stroke-linecap="round" fill="none" opacity=".9"/>
+  <circle cx="30.5" cy="63" r="2.6" fill="#fff" opacity=".9"/>
+  <!-- blush -->
+  <circle cx="33" cy="71" r="4" fill="#ff7aa0" opacity=".55"/>
+  <circle cx="68" cy="71" r="4" fill="#ff7aa0" opacity=".55"/>
+  <!-- open eye -->
+  <ellipse cx="41" cy="61" rx="4.6" ry="5.8" fill="#1b2340"/>
+  <circle cx="42.6" cy="58.8" r="1.7" fill="#fff"/>
+  <!-- winking eye -->
+  <path d="M55 61.5 Q60.5 55.5 66 61.5" stroke="#1b2340" stroke-width="3.4" stroke-linecap="round" fill="none"/>
+  <!-- cheeky grin with tongue -->
+  <path d="M40 71 Q51 83 62 70 Q51 75 40 71 Z" fill="#1b2340" stroke="#1b2340" stroke-width="2" stroke-linejoin="round"/>
+  <path d="M51 75.6 Q55.5 74.5 57.5 71.8 Q59 77.5 54 79 Q51.5 79.4 51 75.6 Z" fill="#ff5a7a"/>
+</svg>

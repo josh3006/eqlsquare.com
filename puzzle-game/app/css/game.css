@@ -1,4 +1,9 @@
-/* Trick Mind: one bright, fixed game look (same in light and dark system themes). */
+/* Trickle: one bright, fixed game look (same in light and dark system themes). */
+@font-face { font-family: "Fredoka"; font-style: normal; font-weight: 600; font-display: swap; src: url("../fonts/fredoka-latin-600-normal.woff2") format("woff2"); }
+@font-face { font-family: "Fredoka"; font-style: normal; font-weight: 700; font-display: swap; src: url("../fonts/fredoka-latin-700-normal.woff2") format("woff2"); }
+@font-face { font-family: "Nunito"; font-style: normal; font-weight: 400; font-display: swap; src: url("../fonts/nunito-latin-400-normal.woff2") format("woff2"); }
+@font-face { font-family: "Nunito"; font-style: normal; font-weight: 700; font-display: swap; src: url("../fonts/nunito-latin-700-normal.woff2") format("woff2"); }
+@font-face { font-family: "Nunito"; font-style: normal; font-weight: 800; font-display: swap; src: url("../fonts/nunito-latin-800-normal.woff2") format("woff2"); }
 :root {
   --ink: #1b2340;
   --muted: #5b6380;
@@ -39,6 +44,7 @@ button:focus-visible, input:focus-visible { outline: 3px solid var(--brand); out
 .home-inner { margin: auto; width: 100%; padding: 24px; display: flex; flex-direction: column; align-items: center; gap: 14px; text-align: center; }
 .logo { width: 128px; height: 128px; border-radius: 36px; background: var(--brand); display: grid; place-items: center; box-shadow: 0 8px 0 var(--brand-dark); transform: rotate(-6deg); }
 .logo-q { font: 700 96px/1 var(--f-display); color: var(--coin); transform: rotate(12deg); display: block; }
+.logo-img { width: 100px; height: 100px; transform: rotate(6deg); display: block; filter: drop-shadow(0 3px 0 rgba(27,35,64,.25)); }
 .title { font: 700 44px/1 var(--f-display); margin: 10px 0 0; letter-spacing: -0.01em; }
 .tagline { margin: 0 0 10px; color: var(--muted); font-weight: 700; }
 .home-row { display: flex; gap: 10px; width: 100%; }

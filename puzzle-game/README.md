@@ -1,4 +1,4 @@
-# Trick Mind
+# Trickle
 
 A tricky-puzzle game: 100 levels in 4 worlds, coins, 3-step hints, a coin shop and rewarded ads.
 The same web code runs in a browser and inside the Android app (wrapped with Capacitor).
