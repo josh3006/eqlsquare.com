@@ -112,7 +112,7 @@ Collection is not optional for ads data (but ads can be non-personalized via Ad 
 - [ ] Payments profile done (bank + tax)
 - [ ] Signing key secrets in GitHub (ANDROID_KEYSTORE_BASE64, ANDROID_KEYSTORE_PASSWORD, ANDROID_KEY_ALIAS, ANDROID_KEY_PASSWORD)
 - [ ] RevenueCat key and LevelPlay keys in `app/js/config.js`
-- [ ] Contact email in `app/privacy.html` (replace CONTACT_EMAIL)
+- [x] Contact email in `app/privacy.html`
 - [ ] app-ads.txt lines added
 - [ ] Signed AAB uploaded to Internal testing, products created, test purchase with a licence tester
 - [ ] Closed test with 12+ testers for 14 days (needed for new personal accounts; organization accounts are exempt)
